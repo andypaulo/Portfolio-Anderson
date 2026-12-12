@@ -333,7 +333,7 @@ function Home() {
                 <motion.article
                   key={group.title}
                   {...revealProps}
-                  className="rounded-2xl border border-line bg-surface p-6 transition-transform duration-200 hover:-translate-y-0.5"
+                  className="rounded-2xl border border-line bg-surface p-6 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_0_24px_rgba(74,222,128,0.14)]"
                 >
                   <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-accent/25 bg-accent/10 text-accent">
                     <Icon className="h-5 w-5" aria-hidden="true" />
