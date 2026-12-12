@@ -301,12 +301,18 @@ function Home() {
               </div>
             </motion.div>
 
-            <motion.ul {...revealProps} className="space-y-4 lg:col-span-5">
+            <motion.ul
+              {...revealProps}
+              className="relative space-y-8 border-l border-line pl-7 lg:col-span-5"
+            >
               {EXPERIENCE.map((item) => (
-                <li
-                  key={item.title}
-                  className="rounded-xl border border-line bg-surface px-5 py-4"
-                >
+                <li key={item.title} className="relative">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[35px] top-1 flex h-4 w-4 items-center justify-center rounded-full border border-accent/60 bg-bg"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                  </span>
                   <p className="font-mono text-xs text-accent">{item.period}</p>
                   <h3 className="mt-1 text-base font-medium text-ink">{item.title}</h3>
                 </li>
