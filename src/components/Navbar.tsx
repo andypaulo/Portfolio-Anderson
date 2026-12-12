@@ -1,5 +1,6 @@
 import { Link, useRouterState } from '@tanstack/react-router'
 import { PROFILE } from '~/data/projects'
+import { scrollToSection } from '~/components/SmoothScroll'
 
 export function Navbar() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
@@ -10,6 +11,13 @@ export function Navbar() {
     'rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors whitespace-nowrap'
   const activeClass = 'bg-surface border border-line text-accent'
   const idleClass = 'border border-transparent text-muted hover:text-ink'
+
+  const handleAboutClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (isHome) {
+      e.preventDefault()
+      scrollToSection('sobre')
+    }
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
@@ -27,7 +35,11 @@ export function Navbar() {
           <Link to="/" className={`${linkBase} ${isHome ? activeClass : idleClass}`}>
             Início
           </Link>
-          <a href="/#sobre" className={`${linkBase} ${idleClass}`}>
+          <a
+            href="/#sobre"
+            onClick={handleAboutClick}
+            className={`${linkBase} ${idleClass}`}
+          >
             Sobre mim
           </a>
           <Link
