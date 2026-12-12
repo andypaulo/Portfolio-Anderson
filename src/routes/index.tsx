@@ -148,27 +148,45 @@ function Home() {
       </section>
 
       {/* Projetos (Carrossel) */}
-      <section id="projetos" className="border-b border-line py-20 sm:py-28">
+      <section id="projetos" className="bg-grid border-b border-line py-20 sm:py-28">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
           <motion.div {...revealProps} className="lg:col-span-5">
+            <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent">
+              <Code2 className="h-5 w-5" aria-hidden="true" />
+            </div>
             <p className="font-mono text-xs text-accent">// projetos</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              Meus Projetos
+              Meus <span className="text-accent">Projetos</span>
             </h2>
 
-            <div className="mt-7 space-y-4 text-sm leading-relaxed text-muted sm:text-base">
-              <p>
-                <strong className="font-semibold text-ink">Front-end:</strong>{' '}
-                Interfaces modernas, responsivas e centradas na experiência.
-              </p>
-              <p>
-                <strong className="font-semibold text-ink">Back-end e APIs:</strong>{' '}
-                APIs e regras de negócio que conectam cada funcionalidade.
-              </p>
-              <p>
-                <strong className="font-semibold text-ink">Banco de dados:</strong>{' '}
-                Dados organizados para aplicações consistentes e eficientes.
-              </p>
+            <div className="mt-7 space-y-3 text-sm leading-relaxed text-muted">
+              <div className="flex items-start gap-3 rounded-xl border border-line bg-surface/80 p-3.5">
+                <div className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-accent/20 bg-accent/10 text-accent">
+                  <Code2 className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <p>
+                  <strong className="font-semibold text-ink">Front-end:</strong>{' '}
+                  Interfaces modernas, responsivas e centradas na experiência.
+                </p>
+              </div>
+              <div className="flex items-start gap-3 rounded-xl border border-line bg-surface/80 p-3.5">
+                <div className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-accent/20 bg-accent/10 text-accent">
+                  <Server className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <p>
+                  <strong className="font-semibold text-ink">Back-end e APIs:</strong>{' '}
+                  APIs e regras de negócio que conectam cada funcionalidade.
+                </p>
+              </div>
+              <div className="flex items-start gap-3 rounded-xl border border-line bg-surface/80 p-3.5">
+                <div className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-accent/20 bg-accent/10 text-accent">
+                  <Database className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <p>
+                  <strong className="font-semibold text-ink">Banco de dados:</strong>{' '}
+                  Dados organizados para aplicações consistentes e eficientes.
+                </p>
+              </div>
             </div>
 
             <Link
