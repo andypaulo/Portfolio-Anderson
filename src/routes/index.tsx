@@ -111,7 +111,7 @@ function Home() {
               <a
                 href={PROFILE.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="GitHub"
                 className="transition-colors hover:text-ink"
               >
@@ -120,7 +120,7 @@ function Home() {
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="LinkedIn"
                 className="transition-colors hover:text-ink"
               >
@@ -201,7 +201,12 @@ function Home() {
           <motion.div
             {...revealProps}
             aria-label="Carrossel de projetos"
-            className="lg:col-span-7"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowLeft') goPrev()
+              if (e.key === 'ArrowRight') goNext()
+            }}
+            className="rounded-2xl focus-visible:outline-2 focus-visible:outline-accent lg:col-span-7"
           >
             <AnimatePresence mode="wait">
               <motion.article
@@ -233,7 +238,7 @@ function Home() {
                       <a
                         href={currentProject.demo}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-bg transition-opacity hover:opacity-90"
                       >
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -244,7 +249,7 @@ function Home() {
                       <a
                         href={currentProject.github}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-white/20"
                       >
                         <Github className="h-3.5 w-3.5" aria-hidden="true" />
@@ -423,7 +428,7 @@ function Home() {
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-white/20"
               >
                 <Linkedin className="h-4 w-4" aria-hidden="true" />
@@ -432,7 +437,7 @@ function Home() {
               <a
                 href={PROFILE.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-white/20"
               >
                 <Github className="h-4 w-4" aria-hidden="true" />

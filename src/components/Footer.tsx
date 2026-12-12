@@ -17,7 +17,8 @@ export function Footer() {
           <a
             href={PROFILE.github}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
+            aria-label="GitHub (abre em nova aba)"
             className="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
           >
             <Github className="h-4 w-4" aria-hidden="true" />
@@ -26,7 +27,8 @@ export function Footer() {
           <a
             href={PROFILE.linkedin}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn (abre em nova aba)"
             className="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
           >
             <Linkedin className="h-4 w-4" aria-hidden="true" />

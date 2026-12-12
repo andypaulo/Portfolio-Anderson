@@ -123,7 +123,7 @@ function PortfolioPage() {
                         <a
                           href={project.demo}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-bg transition-opacity hover:opacity-90"
                         >
                           <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -134,7 +134,7 @@ function PortfolioPage() {
                         <a
                           href={project.github}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-2 px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-white/20"
                         >
                           <Github className="h-4 w-4" aria-hidden="true" />
@@ -181,7 +181,7 @@ function PortfolioPage() {
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-white/20"
               >
                 <Linkedin className="h-4 w-4" aria-hidden="true" />
@@ -190,7 +190,7 @@ function PortfolioPage() {
               <a
                 href={PROFILE.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-white/20"
               >
                 <Github className="h-4 w-4" aria-hidden="true" />

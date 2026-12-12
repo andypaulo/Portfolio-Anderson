@@ -35,13 +35,14 @@ export function Navbar() {
           <Link to="/" className={`${linkBase} ${isHome ? activeClass : idleClass}`}>
             Início
           </Link>
-          <a
-            href="/#sobre"
+          <Link
+            to="/"
+            hash="sobre"
             onClick={handleAboutClick}
             className={`${linkBase} ${idleClass}`}
           >
             Sobre mim
-          </a>
+          </Link>
           <Link
             to="/portfolio"
             className={`${linkBase} ${isPortfolio ? activeClass : idleClass}`}
