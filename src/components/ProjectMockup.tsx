@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Expand, Layers, X } from 'lucide-react'
 import type { ProjectImage } from '~/data/projects'
@@ -148,93 +149,97 @@ export function ProjectMockup({
         </div>
       )}
 
-      <AnimatePresence>
-        {lightboxOpen && activeSrc && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label={`Visualização ampliada de ${title}`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-            onClick={() => setLightboxOpen(false)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-bg/92 p-4 backdrop-blur-md sm:p-8"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.22, ease: 'easeOut' }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_0_48px_rgba(74,222,128,0.12)]"
-            >
-              {/* Barra superior no estilo do site */}
-              <div className="flex items-center justify-between gap-4 border-b border-line bg-bg/70 px-4 py-3">
-                <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex items-center gap-1.5" aria-hidden="true">
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-accent/80" />
-                  </div>
-                  <p className="truncate font-mono text-xs text-ink">{title}</p>
-                  {total > 1 && (
-                    <span className="shrink-0 font-mono text-xs tabular-nums text-accent">
-                      {formatNum(selectedIndex + 1)} / {formatNum(total)}
-                    </span>
-                  )}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setLightboxOpen(false)}
-                  aria-label="Fechar visualização ampliada"
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-2 text-muted transition-colors hover:border-accent/40 hover:text-ink"
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {lightboxOpen && activeSrc && (
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-label={`Visualização ampliada de ${title}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2, ease: 'easeOut' }}
+                onClick={() => setLightboxOpen(false)}
+                className="fixed inset-0 z-[100] flex items-center justify-center bg-bg/95 p-3 backdrop-blur-md sm:p-6"
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.22, ease: 'easeOut' }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative flex max-h-[94vh] w-full max-w-[92vw] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_0_56px_rgba(74,222,128,0.14)] xl:max-w-7xl"
                 >
-                  <X className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
+                  {/* Barra superior no estilo do site */}
+                  <div className="flex items-center justify-between gap-4 border-b border-line bg-bg/80 px-4 py-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <div className="flex items-center gap-1.5" aria-hidden="true">
+                        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-accent/80" />
+                      </div>
+                      <p className="truncate font-mono text-xs text-ink">{title}</p>
+                      {total > 1 && (
+                        <span className="shrink-0 font-mono text-xs tabular-nums text-accent">
+                          {formatNum(selectedIndex + 1)} / {formatNum(total)}
+                        </span>
+                      )}
+                    </div>
 
-              {/* Imagem ampliada */}
-              <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-auto bg-[#0e1318] p-2 sm:p-4">
-                <img
-                  src={activeSrc}
-                  alt={activeAlt}
-                  width={1024}
-                  height={640}
-                  className="max-h-[70vh] w-auto rounded-lg object-contain"
-                />
-
-                {hasGallery && (
-                  <>
                     <button
                       type="button"
-                      onClick={goPrev}
-                      aria-label="Imagem anterior"
-                      className="absolute left-3 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-bg/85 text-ink backdrop-blur-sm transition-colors hover:border-accent/50 hover:text-accent"
+                      onClick={() => setLightboxOpen(false)}
+                      aria-label="Fechar visualização ampliada"
+                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-2 text-muted transition-colors hover:border-accent/40 hover:text-ink"
                     >
-                      <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                      <X className="h-4 w-4" aria-hidden="true" />
                     </button>
-                    <button
-                      type="button"
-                      onClick={goNext}
-                      aria-label="Próxima imagem"
-                      className="absolute right-3 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-bg/85 text-ink backdrop-blur-sm transition-colors hover:border-accent/50 hover:text-accent"
-                    >
-                      <ChevronRight className="h-5 w-5" aria-hidden="true" />
-                    </button>
-                  </>
-                )}
-              </div>
+                  </div>
 
-              {/* Legenda */}
-              <div className="border-t border-line bg-bg/60 px-4 py-2.5 text-center">
-                <p className="font-mono text-xs text-muted">{activeAlt}</p>
-              </div>
-            </motion.div>
-          </motion.div>
+                  {/* Imagem ampliada */}
+                  <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-auto bg-[#0e1318] p-2 sm:p-4">
+                    <img
+                      src={activeSrc}
+                      alt={activeAlt}
+                      width={1024}
+                      height={640}
+                      className="max-h-[80vh] w-full rounded-lg object-contain"
+                    />
+
+                    {hasGallery && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={goPrev}
+                          aria-label="Imagem anterior"
+                          className="absolute left-3 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-bg/90 text-ink backdrop-blur-sm transition-colors hover:border-accent/50 hover:text-accent sm:left-5"
+                        >
+                          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={goNext}
+                          aria-label="Próxima imagem"
+                          className="absolute right-3 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-bg/90 text-ink backdrop-blur-sm transition-colors hover:border-accent/50 hover:text-accent sm:right-5"
+                        >
+                          <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                        </button>
+                      </>
+                    )}
+                  </div>
+
+                  {/* Legenda */}
+                  <div className="border-t border-line bg-bg/70 px-4 py-2.5 text-center">
+                    <p className="font-mono text-xs text-muted">{activeAlt}</p>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
     </div>
   )
 }
