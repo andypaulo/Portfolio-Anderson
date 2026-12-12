@@ -37,8 +37,12 @@ function PortfolioPage() {
           </p>
         </header>
 
-        <div className="space-y-10">
-          {PROJECTS.map((project, idx) => (
+        <div className="relative space-y-10">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-10 bottom-10 left-[9px] hidden w-px bg-gradient-to-b from-accent/60 via-accent/35 to-accent/15 md:block"
+          />
+          {PROJECTS.map((project) => (
             <motion.article
               key={project.id}
               initial={{ opacity: 0, y: 18 }}
@@ -48,13 +52,10 @@ function PortfolioPage() {
               className="relative flex gap-6 md:gap-8"
             >
               {/* Timeline marker */}
-              <div className="hidden flex-col items-center md:flex" aria-hidden="true">
+              <div className="relative z-10 hidden flex-col items-center md:flex" aria-hidden="true">
                 <span className="mt-8 flex h-5 w-5 items-center justify-center rounded-full border border-accent/60 bg-bg">
                   <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                 </span>
-                {idx < PROJECTS.length - 1 && (
-                  <span className="mt-2 w-px flex-1 bg-gradient-to-b from-accent/40 to-line" />
-                )}
               </div>
 
               <div className="relative grid flex-1 items-center gap-8 overflow-hidden rounded-2xl border border-line bg-surface p-6 sm:p-8 lg:grid-cols-12">
