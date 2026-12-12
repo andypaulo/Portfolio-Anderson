@@ -13,8 +13,15 @@ export function SessionIntro() {
 
     sessionStorage.setItem(SESSION_KEY, '1')
     setVisible(true)
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setVisible(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
     const timer = window.setTimeout(() => setVisible(false), 1200)
-    return () => window.clearTimeout(timer)
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('keydown', onKeyDown)
+    }
   }, [])
 
   return (

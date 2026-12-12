@@ -1,5 +1,6 @@
 import {
   HeadContent,
+  Link,
   Outlet,
   Scripts,
   createRootRoute,
@@ -50,7 +51,28 @@ export const Route = createRootRoute({
     ],
   }),
   component: RootComponent,
+  notFoundComponent: NotFoundComponent,
 })
+
+function NotFoundComponent() {
+  return (
+    <main className="bg-grid flex min-h-[70vh] flex-col items-center justify-center px-5 text-center">
+      <p className="font-mono text-xs text-accent">// 404</p>
+      <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+        Página não encontrada
+      </h1>
+      <p className="mt-4 max-w-md text-sm text-muted sm:text-base">
+        O endereço acessado não existe ou foi movido.
+      </p>
+      <Link
+        to="/"
+        className="mt-8 inline-flex items-center rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-bg transition-opacity hover:opacity-90"
+      >
+        Voltar ao início
+      </Link>
+    </main>
+  )
+}
 
 function RootComponent() {
   return (

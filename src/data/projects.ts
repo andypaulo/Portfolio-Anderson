@@ -40,9 +40,36 @@ export const PROJECTS: Project[] = [
     solution: 'Front-end e API próprios conectando compra e administração.',
     tech: ['TypeScript', 'Node.js', 'Fastify', 'Prisma', 'SQLite'],
     github: 'https://github.com/andypaulo/mangaelamen-site-ts',
+    image: '/images/manga-e-lamen/01-vitrine.webp',
     images: [
-      { alt: 'Vitrine do acervo de mangás com filtros de busca' },
-      { alt: 'Tela de login do cliente no Manga & Lamen' },
+      {
+        src: '/images/manga-e-lamen/01-vitrine.webp',
+        alt: 'Vitrine do acervo de mangás com filtros de busca no Manga & Lamen',
+      },
+      {
+        src: '/images/manga-e-lamen/02-produto.webp',
+        alt: 'Página de detalhes do produto no Manga & Lamen',
+      },
+      {
+        src: '/images/manga-e-lamen/03-carrinho.webp',
+        alt: 'Carrinho de compras e resumo do pedido no Manga & Lamen',
+      },
+      {
+        src: '/images/manga-e-lamen/04-compras.webp',
+        alt: 'Histórico de compras e acompanhamento de entrega no Manga & Lamen',
+      },
+      {
+        src: '/images/manga-e-lamen/05-admin-produtos.webp',
+        alt: 'Painel de gerenciamento de produtos e estoque no Manga & Lamen',
+      },
+      {
+        src: '/images/manga-e-lamen/06-admin-pedidos.webp',
+        alt: 'Painel de gerenciamento de pedidos no Manga & Lamen',
+      },
+      {
+        src: '/images/manga-e-lamen/07-login.webp',
+        alt: 'Tela de login do cliente no Manga & Lamen',
+      },
     ],
   },
   {
@@ -66,6 +93,29 @@ export const PROJECTS: Project[] = [
     challenge: 'Simplificar a configuração de templates e envios recorrentes.',
     solution: 'Interface para gerenciar templates, rotinas, horários e destinatários.',
     tech: ['React', 'TypeScript', 'Tailwind'],
+    image: '/images/api-emails/01-templates.webp',
+    images: [
+      {
+        src: '/images/api-emails/01-templates.webp',
+        alt: 'Tela Meus Templates da Interface de API de E-mails da Seygo',
+      },
+      {
+        src: '/images/api-emails/02-rotinas.webp',
+        alt: 'Tela Minhas Rotinas da Interface de API de E-mails da Seygo',
+      },
+      {
+        src: '/images/api-emails/03-nova-rotina.webp',
+        alt: 'Modal de criação de nova rotina de envio automático',
+      },
+      {
+        src: '/images/api-emails/04-criar-envio.webp',
+        alt: 'Modal de criação de envio de e-mail com importação por Excel',
+      },
+      {
+        src: '/images/api-emails/05-login.webp',
+        alt: 'Tela de acesso por token à Interface de API de E-mails da Seygo',
+      },
+    ],
   },
 ]
 
