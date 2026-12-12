@@ -58,7 +58,11 @@ function PortfolioPage() {
                 </span>
               </div>
 
-              <div className="relative grid flex-1 items-center gap-8 overflow-hidden rounded-2xl border border-line bg-surface p-6 sm:p-8 lg:grid-cols-12">
+              <div className="group relative grid flex-1 items-center gap-8 overflow-hidden rounded-2xl border border-line bg-surface p-6 transition-[transform,border-color,box-shadow] duration-300 ease-out hover:scale-[1.015] hover:border-accent/50 hover:shadow-[0_0_32px_rgba(74,222,128,0.16)] sm:p-8 lg:grid-cols-12">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(74,222,128,0.12),transparent_60%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                />
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute -top-4 right-5 select-none font-mono text-8xl font-bold text-white/[0.03]"
@@ -66,7 +70,7 @@ function PortfolioPage() {
                   {project.number}
                 </span>
 
-                <div className="lg:col-span-6">
+                <div className="relative z-10 lg:col-span-6">
                   <ProjectMockup
                     title={project.title}
                     image={project.image}
