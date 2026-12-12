@@ -144,53 +144,57 @@ function PortfolioPage() {
             </motion.article>
           ))}
         </div>
-
-        {/* Próximo passo */}
-        <section
-          aria-label="Contato e navegação"
-          className="mt-20 rounded-2xl border border-line bg-surface p-8 sm:p-12"
-        >
-          <p className="font-mono text-xs text-accent">// próximo passo</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            Gostou do que viu? Vamos conversar.
-          </h2>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-white/20"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>Voltar ao início</span>
-            </Link>
-            <a
-              href={PROFILE.email}
-              className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-bg transition-opacity hover:opacity-90"
-            >
-              <Mail className="h-4 w-4" aria-hidden="true" />
-              <span>E-mail</span>
-            </a>
-            <a
-              href={PROFILE.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-white/20"
-            >
-              <Linkedin className="h-4 w-4" aria-hidden="true" />
-              <span>LinkedIn</span>
-            </a>
-            <a
-              href={PROFILE.github}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-white/20"
-            >
-              <Github className="h-4 w-4" aria-hidden="true" />
-              <span>GitHub</span>
-            </a>
-          </div>
-        </section>
       </div>
+
+      {/* Próximo passo */}
+      <section
+        aria-label="Contato e navegação"
+        className="mt-20 w-full border-t border-line pt-20"
+      >
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="rounded-2xl border border-line bg-surface p-8 sm:p-12">
+            <p className="font-mono text-xs text-accent">// próximo passo</p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+              Gostou do que viu? Vamos conversar.
+            </h2>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                to="/"
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-white/20"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                <span>Voltar ao início</span>
+              </Link>
+              <a
+                href={PROFILE.email}
+                className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-bg transition-opacity hover:opacity-90"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                <span>E-mail</span>
+              </a>
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-white/20"
+              >
+                <Linkedin className="h-4 w-4" aria-hidden="true" />
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-white/20"
+              >
+                <Github className="h-4 w-4" aria-hidden="true" />
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   )
 }
