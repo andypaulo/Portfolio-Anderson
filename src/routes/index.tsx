@@ -369,17 +369,21 @@ function Home() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <motion.div
             {...revealProps}
-            className="rounded-2xl border border-line bg-surface p-8 sm:p-12"
+            className="flex flex-col items-center rounded-2xl border border-line bg-surface p-8 text-center sm:p-14"
           >
+            <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent">
+              <Mail className="h-5 w-5" aria-hidden="true" />
+            </div>
             <p className="font-mono text-xs text-accent">// contato</p>
             <h2 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              Aberto a oportunidades como desenvolvedor Full-Stack.
+              Aberto a oportunidades como desenvolvedor{' '}
+              <span className="text-accent-gradient">Full-Stack.</span>
             </h2>
             <p className="mt-4 max-w-xl text-base text-muted">
               Vamos conversar sobre como posso contribuir com seu time ou projeto.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <a
                 href={PROFILE.email}
                 className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-bg transition-opacity hover:opacity-90"
