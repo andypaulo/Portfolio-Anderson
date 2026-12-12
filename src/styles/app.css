@@ -34,6 +34,11 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+  }
 }
 
 .bg-grid {
