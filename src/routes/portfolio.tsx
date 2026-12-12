@@ -29,10 +29,10 @@ function PortfolioPage() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <header className="mb-14">
           <p className="font-mono text-xs text-accent">// portfólio</p>
-          <h1 className="mt-3 text-4xl font-bold tracking-tight text-ink sm:text-5xl">
-            O que já produzi.
+          <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+            O que já produzi
           </h1>
-          <p className="mt-4 font-mono text-sm text-muted">
+          <p className="mt-4 font-mono text-sm tabular-nums text-muted">
             <span className="text-accent">{PROJECTS.length} projetos</span> · Full-Stack
           </p>
         </header>
@@ -65,7 +65,7 @@ function PortfolioPage() {
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-4 right-5 select-none font-mono text-8xl font-bold text-white/[0.03]"
+                  className="pointer-events-none absolute -top-4 right-5 select-none font-mono text-8xl font-semibold tabular-nums text-white/[0.03]"
                 >
                   {project.number}
                 </span>
@@ -74,7 +74,9 @@ function PortfolioPage() {
                   <ProjectMockup
                     title={project.title}
                     image={project.image}
+                    images={project.images}
                     alt={project.images?.[0]?.alt ?? project.title}
+                    showGallery
                   />
                 </div>
 
@@ -82,7 +84,7 @@ function PortfolioPage() {
                   <p className="font-mono text-xs text-accent">
                     // {project.category}
                   </p>
-                  <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                  <h2 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
                     {project.title}
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
@@ -91,14 +93,14 @@ function PortfolioPage() {
 
                   <div className="mt-6 space-y-3 rounded-xl border border-line bg-bg/50 p-4 text-sm">
                     <p className="flex items-start gap-2.5">
-                      <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-wide text-accent">
+                      <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-medium text-accent">
                         Desafio
                         <ArrowRight className="h-3 w-3" aria-hidden="true" />
                       </span>
                       <span className="text-muted">{project.challenge}</span>
                     </p>
                     <p className="flex items-start gap-2.5">
-                      <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-wide text-accent">
+                      <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-medium text-accent">
                         Solução
                         <ArrowRight className="h-3 w-3" aria-hidden="true" />
                       </span>
@@ -123,7 +125,7 @@ function PortfolioPage() {
                         <a
                           href={project.demo}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-bg transition-opacity hover:opacity-90"
                         >
                           <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -134,7 +136,7 @@ function PortfolioPage() {
                         <a
                           href={project.github}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-2 px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-white/20"
                         >
                           <Github className="h-4 w-4" aria-hidden="true" />
@@ -156,13 +158,14 @@ function PortfolioPage() {
         className="mt-20 w-full border-t border-line pt-20"
       >
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="rounded-2xl border border-line bg-surface p-8 sm:p-12">
+          <div className="bg-grid flex flex-col items-center rounded-2xl border border-line bg-surface px-6 py-14 text-center sm:px-12 sm:py-16">
             <p className="font-mono text-xs text-accent">// próximo passo</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              Gostou do que viu? Vamos conversar.
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+              Gostou do que viu?{' '}
+              <span className="text-accent">Vamos conversar.</span>
             </h2>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
                 to="/"
                 className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-white/20"
@@ -180,7 +183,7 @@ function PortfolioPage() {
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-white/20"
               >
                 <Linkedin className="h-4 w-4" aria-hidden="true" />
@@ -189,7 +192,7 @@ function PortfolioPage() {
               <a
                 href={PROFILE.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-white/20"
               >
                 <Github className="h-4 w-4" aria-hidden="true" />

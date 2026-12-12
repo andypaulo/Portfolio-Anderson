@@ -78,7 +78,7 @@ function Home() {
               disponível para oportunidades
             </p>
 
-            <h1 className="mt-7 text-5xl font-bold leading-[1.06] tracking-tight text-ink sm:text-6xl lg:text-[72px]">
+            <h1 className="mt-8 text-5xl font-semibold leading-[1.06] tracking-tight text-ink sm:text-6xl lg:text-[72px]">
               Olá, sou
               <br />
               <span className="text-accent-gradient">Anderson</span>
@@ -91,7 +91,7 @@ function Home() {
               React, TypeScript e Node.js.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 to="/portfolio"
                 className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-bg transition-opacity hover:opacity-90 active:scale-[0.98]"
@@ -111,7 +111,7 @@ function Home() {
               <a
                 href={PROFILE.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="GitHub"
                 className="transition-colors hover:text-ink"
               >
@@ -120,7 +120,7 @@ function Home() {
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="LinkedIn"
                 className="transition-colors hover:text-ink"
               >
@@ -136,14 +136,28 @@ function Home() {
             </div>
           </motion.div>
 
-          {/* Espaço reservado sem imagem do Anderson conforme solicitado */}
-          <div
-            aria-hidden="true"
-            className="relative mx-auto hidden aspect-square w-full max-w-[400px] items-center justify-center lg:flex"
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: 'easeOut' }}
+            className="relative mx-auto flex w-full max-w-[440px] items-end justify-center"
           >
-            <div className="h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(74,222,128,0.16)_0%,rgba(74,222,128,0.03)_45%,transparent_72%)]" />
-            <div className="absolute inset-8 rounded-full border border-dashed border-accent/20" />
-          </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 m-auto h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(74,222,128,0.22)_0%,rgba(74,222,128,0.04)_48%,transparent_72%)] sm:h-80 sm:w-80"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-6 rounded-full border border-dashed border-accent/25"
+            />
+            <img
+              src="/images/anderson-hero.webp"
+              alt="Foto de Anderson Paulo de Sousa"
+              width={700}
+              height={771}
+              className="relative z-10 h-auto w-full max-w-[380px] select-none object-contain [mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)]"
+            />
+          </motion.div>
         </div>
       </section>
 
@@ -155,35 +169,35 @@ function Home() {
               <Code2 className="h-5 w-5" aria-hidden="true" />
             </div>
             <p className="font-mono text-xs text-accent">// projetos</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
               Meus <span className="text-accent">Projetos</span>
             </h2>
 
-            <div className="mt-7 space-y-3 text-sm leading-relaxed text-muted">
-              <div className="flex items-start gap-3 rounded-xl border border-line bg-surface/80 p-3.5">
+            <div className="mt-6 space-y-3 text-sm leading-relaxed text-muted">
+              <div className="flex items-start gap-3 rounded-xl border border-line bg-surface/80 p-4">
                 <div className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-accent/20 bg-accent/10 text-accent">
                   <Code2 className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <p>
-                  <strong className="font-semibold text-ink">Front-end:</strong>{' '}
+                  <strong className="font-medium text-ink">Front-end:</strong>{' '}
                   Interfaces modernas, responsivas e centradas na experiência.
                 </p>
               </div>
-              <div className="flex items-start gap-3 rounded-xl border border-line bg-surface/80 p-3.5">
+              <div className="flex items-start gap-3 rounded-xl border border-line bg-surface/80 p-4">
                 <div className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-accent/20 bg-accent/10 text-accent">
                   <Server className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <p>
-                  <strong className="font-semibold text-ink">Back-end e APIs:</strong>{' '}
+                  <strong className="font-medium text-ink">Back-end e APIs:</strong>{' '}
                   APIs e regras de negócio que conectam cada funcionalidade.
                 </p>
               </div>
-              <div className="flex items-start gap-3 rounded-xl border border-line bg-surface/80 p-3.5">
+              <div className="flex items-start gap-3 rounded-xl border border-line bg-surface/80 p-4">
                 <div className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-accent/20 bg-accent/10 text-accent">
                   <Database className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <p>
-                  <strong className="font-semibold text-ink">Banco de dados:</strong>{' '}
+                  <strong className="font-medium text-ink">Banco de dados:</strong>{' '}
                   Dados organizados para aplicações consistentes e eficientes.
                 </p>
               </div>
@@ -201,7 +215,12 @@ function Home() {
           <motion.div
             {...revealProps}
             aria-label="Carrossel de projetos"
-            className="lg:col-span-7"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowLeft') goPrev()
+              if (e.key === 'ArrowRight') goNext()
+            }}
+            className="rounded-2xl focus-visible:outline-2 focus-visible:outline-accent lg:col-span-7"
           >
             <AnimatePresence mode="wait">
               <motion.article
@@ -218,22 +237,35 @@ function Home() {
                   alt={currentProject.images?.[0]?.alt ?? currentProject.title}
                 />
 
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-                  <div>
+                <div className="mt-5 flex flex-wrap items-start justify-between gap-4">
+                  <div className="min-w-0 flex-1">
                     <p className="font-mono text-xs text-accent">
                       // {currentProject.category}
                     </p>
                     <h3 className="mt-1 text-lg font-semibold text-ink">
                       {currentProject.title}
                     </h3>
+                    <p className="mt-1.5 line-clamp-2 text-sm text-muted">
+                      {currentProject.summary}
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {currentProject.tech.slice(0, 3).map((t) => (
+                        <span
+                          key={t}
+                          className="rounded-md border border-line bg-surface-2 px-2 py-0.5 font-mono text-[11px] text-muted"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex shrink-0 items-center gap-2">
                     {currentProject.demo && (
                       <a
                         href={currentProject.demo}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-bg transition-opacity hover:opacity-90"
                       >
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -244,7 +276,7 @@ function Home() {
                       <a
                         href={currentProject.github}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-white/20"
                       >
                         <Github className="h-3.5 w-3.5" aria-hidden="true" />
@@ -275,7 +307,7 @@ function Home() {
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
-              <span className="shrink-0 font-mono text-xs text-muted">
+              <span className="shrink-0 font-mono text-xs tabular-nums text-muted">
                 {formatNum(activeIndex + 1)} / {formatNum(total)}
               </span>
               <div
@@ -299,8 +331,8 @@ function Home() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <motion.div {...revealProps}>
             <p className="font-mono text-xs text-accent">// sobre mim</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              Do layout à API.
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+              Do layout à API
             </h2>
           </motion.div>
 
@@ -356,8 +388,8 @@ function Home() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <motion.div {...revealProps}>
             <p className="font-mono text-xs text-accent">// tecnologias</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              Ferramentas para construir.
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+              Ferramentas para construir
             </h2>
           </motion.div>
 
@@ -404,9 +436,9 @@ function Home() {
               <Mail className="h-5 w-5" aria-hidden="true" />
             </div>
             <p className="font-mono text-xs text-accent">// contato</p>
-            <h2 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
               Aberto a oportunidades como desenvolvedor{' '}
-              <span className="text-accent-gradient">Full-Stack.</span>
+              <span className="text-accent-gradient">Full-Stack</span>
             </h2>
             <p className="mt-4 max-w-xl text-base text-muted">
               Vamos conversar sobre como posso contribuir com seu time ou projeto.
@@ -423,7 +455,7 @@ function Home() {
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-white/20"
               >
                 <Linkedin className="h-4 w-4" aria-hidden="true" />
@@ -432,7 +464,7 @@ function Home() {
               <a
                 href={PROFILE.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-white/20"
               >
                 <Github className="h-4 w-4" aria-hidden="true" />
