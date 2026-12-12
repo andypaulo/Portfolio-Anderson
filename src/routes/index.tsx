@@ -256,7 +256,7 @@ function Home() {
               </motion.article>
             </AnimatePresence>
 
-            <div className="mt-4 flex items-center justify-between">
+            <div className="mt-4 flex items-center gap-4">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -275,9 +275,20 @@ function Home() {
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
-              <span className="font-mono text-xs text-muted">
+              <span className="shrink-0 font-mono text-xs text-muted">
                 {formatNum(activeIndex + 1)} / {formatNum(total)}
               </span>
+              <div
+                aria-hidden="true"
+                className="h-1 flex-1 overflow-hidden rounded-full bg-white/10"
+              >
+                <motion.div
+                  className="h-full w-full origin-left rounded-full bg-accent"
+                  initial={false}
+                  animate={{ scaleX: (activeIndex + 1) / total }}
+                  transition={{ duration: 0.3, ease: 'easeOut' }}
+                />
+              </div>
             </div>
           </motion.div>
         </div>
