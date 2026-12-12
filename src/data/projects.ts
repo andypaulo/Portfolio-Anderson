@@ -40,9 +40,36 @@ export const PROJECTS: Project[] = [
     solution: 'Front-end e API próprios conectando compra e administração.',
     tech: ['TypeScript', 'Node.js', 'Fastify', 'Prisma', 'SQLite'],
     github: 'https://github.com/andypaulo/mangaelamen-site-ts',
+    image: '/images/manga-e-lamen/01-vitrine.webp',
     images: [
-      { alt: 'Vitrine do acervo de mangás com filtros de busca' },
-      { alt: 'Tela de login do cliente no Manga & Lamen' },
+      {
+        src: '/images/manga-e-lamen/01-vitrine.webp',
+        alt: 'Vitrine do acervo de mangás com filtros de busca no Manga & Lamen',
+      },
+      {
+        src: '/images/manga-e-lamen/02-produto.webp',
+        alt: 'Página de detalhes do produto no Manga & Lamen',
+      },
+      {
+        src: '/images/manga-e-lamen/03-carrinho.webp',
+        alt: 'Carrinho de compras e resumo do pedido no Manga & Lamen',
+      },
+      {
+        src: '/images/manga-e-lamen/04-compras.webp',
+        alt: 'Histórico de compras e acompanhamento de entrega no Manga & Lamen',
+      },
+      {
+        src: '/images/manga-e-lamen/05-admin-produtos.webp',
+        alt: 'Painel de gerenciamento de produtos e estoque no Manga & Lamen',
+      },
+      {
+        src: '/images/manga-e-lamen/06-admin-pedidos.webp',
+        alt: 'Painel de gerenciamento de pedidos no Manga & Lamen',
+      },
+      {
+        src: '/images/manga-e-lamen/07-login.webp',
+        alt: 'Tela de login do cliente no Manga & Lamen',
+      },
     ],
   },
   {

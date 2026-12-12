@@ -136,14 +136,28 @@ function Home() {
             </div>
           </motion.div>
 
-          {/* Espaço reservado sem imagem do Anderson conforme solicitado */}
-          <div
-            aria-hidden="true"
-            className="relative mx-auto hidden aspect-square w-full max-w-[400px] items-center justify-center lg:flex"
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: 'easeOut' }}
+            className="relative mx-auto flex w-full max-w-[440px] items-end justify-center"
           >
-            <div className="h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(74,222,128,0.16)_0%,rgba(74,222,128,0.03)_45%,transparent_72%)]" />
-            <div className="absolute inset-8 rounded-full border border-dashed border-accent/20" />
-          </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 m-auto h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(74,222,128,0.22)_0%,rgba(74,222,128,0.04)_48%,transparent_72%)] sm:h-80 sm:w-80"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-6 rounded-full border border-dashed border-accent/25"
+            />
+            <img
+              src="/images/anderson-hero.webp"
+              alt="Foto de Anderson Paulo de Sousa"
+              width={700}
+              height={771}
+              className="relative z-10 h-auto w-full max-w-[380px] select-none object-contain [mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)]"
+            />
+          </motion.div>
         </div>
       </section>
 

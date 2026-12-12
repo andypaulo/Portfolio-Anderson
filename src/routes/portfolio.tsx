@@ -74,7 +74,9 @@ function PortfolioPage() {
                   <ProjectMockup
                     title={project.title}
                     image={project.image}
+                    images={project.images}
                     alt={project.images?.[0]?.alt ?? project.title}
+                    showGallery
                   />
                 </div>
 
