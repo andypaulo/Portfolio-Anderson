@@ -223,17 +223,30 @@ function Home() {
                   alt={currentProject.images?.[0]?.alt ?? currentProject.title}
                 />
 
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-                  <div>
+                <div className="mt-5 flex flex-wrap items-start justify-between gap-4">
+                  <div className="min-w-0 flex-1">
                     <p className="font-mono text-xs text-accent">
                       // {currentProject.category}
                     </p>
                     <h3 className="mt-1 text-lg font-semibold text-ink">
                       {currentProject.title}
                     </h3>
+                    <p className="mt-1.5 line-clamp-2 text-sm text-muted">
+                      {currentProject.summary}
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {currentProject.tech.slice(0, 3).map((t) => (
+                        <span
+                          key={t}
+                          className="rounded-md border border-line bg-surface-2 px-2 py-0.5 font-mono text-[11px] text-muted"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex shrink-0 items-center gap-2">
                     {currentProject.demo && (
                       <a
                         href={currentProject.demo}

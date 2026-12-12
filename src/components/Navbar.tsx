@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link, useRouterState } from '@tanstack/react-router'
 import { PROFILE } from '~/data/projects'
 import { scrollToSection } from '~/components/SmoothScroll'
@@ -6,6 +7,23 @@ export function Navbar() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const isHome = pathname === '/'
   const isPortfolio = pathname === '/portfolio'
+  const [aboutVisible, setAboutVisible] = useState(false)
+
+  useEffect(() => {
+    if (!isHome) {
+      setAboutVisible(false)
+      return
+    }
+    const target = document.getElementById('sobre')
+    if (!target) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setAboutVisible(entry.isIntersecting),
+      { rootMargin: '-35% 0px -45% 0px', threshold: 0 },
+    )
+    observer.observe(target)
+    return () => observer.disconnect()
+  }, [isHome])
 
   const linkBase =
     'rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors whitespace-nowrap'
@@ -32,14 +50,17 @@ export function Navbar() {
         </Link>
 
         <nav aria-label="Navegação principal" className="flex items-center gap-1 sm:gap-2">
-          <Link to="/" className={`${linkBase} ${isHome ? activeClass : idleClass}`}>
+          <Link
+            to="/"
+            className={`${linkBase} ${isHome && !aboutVisible ? activeClass : idleClass}`}
+          >
             Início
           </Link>
           <Link
             to="/"
             hash="sobre"
             onClick={handleAboutClick}
-            className={`${linkBase} ${idleClass}`}
+            className={`${linkBase} ${isHome && aboutVisible ? activeClass : idleClass}`}
           >
             Sobre mim
           </Link>
