@@ -78,7 +78,7 @@ function Home() {
               disponível para oportunidades
             </p>
 
-            <h1 className="mt-7 text-5xl font-bold leading-[1.06] tracking-tight text-ink sm:text-6xl lg:text-[72px]">
+            <h1 className="mt-8 text-5xl font-semibold leading-[1.06] tracking-tight text-ink sm:text-6xl lg:text-[72px]">
               Olá, sou
               <br />
               <span className="text-accent-gradient">Anderson</span>
@@ -91,7 +91,7 @@ function Home() {
               React, TypeScript e Node.js.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 to="/portfolio"
                 className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-bg transition-opacity hover:opacity-90 active:scale-[0.98]"
@@ -155,35 +155,35 @@ function Home() {
               <Code2 className="h-5 w-5" aria-hidden="true" />
             </div>
             <p className="font-mono text-xs text-accent">// projetos</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
               Meus <span className="text-accent">Projetos</span>
             </h2>
 
-            <div className="mt-7 space-y-3 text-sm leading-relaxed text-muted">
-              <div className="flex items-start gap-3 rounded-xl border border-line bg-surface/80 p-3.5">
+            <div className="mt-6 space-y-3 text-sm leading-relaxed text-muted">
+              <div className="flex items-start gap-3 rounded-xl border border-line bg-surface/80 p-4">
                 <div className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-accent/20 bg-accent/10 text-accent">
                   <Code2 className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <p>
-                  <strong className="font-semibold text-ink">Front-end:</strong>{' '}
+                  <strong className="font-medium text-ink">Front-end:</strong>{' '}
                   Interfaces modernas, responsivas e centradas na experiência.
                 </p>
               </div>
-              <div className="flex items-start gap-3 rounded-xl border border-line bg-surface/80 p-3.5">
+              <div className="flex items-start gap-3 rounded-xl border border-line bg-surface/80 p-4">
                 <div className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-accent/20 bg-accent/10 text-accent">
                   <Server className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <p>
-                  <strong className="font-semibold text-ink">Back-end e APIs:</strong>{' '}
+                  <strong className="font-medium text-ink">Back-end e APIs:</strong>{' '}
                   APIs e regras de negócio que conectam cada funcionalidade.
                 </p>
               </div>
-              <div className="flex items-start gap-3 rounded-xl border border-line bg-surface/80 p-3.5">
+              <div className="flex items-start gap-3 rounded-xl border border-line bg-surface/80 p-4">
                 <div className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-accent/20 bg-accent/10 text-accent">
                   <Database className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <p>
-                  <strong className="font-semibold text-ink">Banco de dados:</strong>{' '}
+                  <strong className="font-medium text-ink">Banco de dados:</strong>{' '}
                   Dados organizados para aplicações consistentes e eficientes.
                 </p>
               </div>
@@ -275,7 +275,7 @@ function Home() {
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
-              <span className="shrink-0 font-mono text-xs text-muted">
+              <span className="shrink-0 font-mono text-xs tabular-nums text-muted">
                 {formatNum(activeIndex + 1)} / {formatNum(total)}
               </span>
               <div
@@ -299,8 +299,8 @@ function Home() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <motion.div {...revealProps}>
             <p className="font-mono text-xs text-accent">// sobre mim</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              Do layout à API.
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+              Do layout à API
             </h2>
           </motion.div>
 
@@ -356,8 +356,8 @@ function Home() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <motion.div {...revealProps}>
             <p className="font-mono text-xs text-accent">// tecnologias</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-              Ferramentas para construir.
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+              Ferramentas para construir
             </h2>
           </motion.div>
 
@@ -404,9 +404,9 @@ function Home() {
               <Mail className="h-5 w-5" aria-hidden="true" />
             </div>
             <p className="font-mono text-xs text-accent">// contato</p>
-            <h2 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
               Aberto a oportunidades como desenvolvedor{' '}
-              <span className="text-accent-gradient">Full-Stack.</span>
+              <span className="text-accent-gradient">Full-Stack</span>
             </h2>
             <p className="mt-4 max-w-xl text-base text-muted">
               Vamos conversar sobre como posso contribuir com seu time ou projeto.
