@@ -93,6 +93,29 @@ export const PROJECTS: Project[] = [
     challenge: 'Simplificar a configuração de templates e envios recorrentes.',
     solution: 'Interface para gerenciar templates, rotinas, horários e destinatários.',
     tech: ['React', 'TypeScript', 'Tailwind'],
+    image: '/images/api-emails/01-templates.webp',
+    images: [
+      {
+        src: '/images/api-emails/01-templates.webp',
+        alt: 'Tela Meus Templates da Interface de API de E-mails da Seygo',
+      },
+      {
+        src: '/images/api-emails/02-rotinas.webp',
+        alt: 'Tela Minhas Rotinas da Interface de API de E-mails da Seygo',
+      },
+      {
+        src: '/images/api-emails/03-nova-rotina.webp',
+        alt: 'Modal de criação de nova rotina de envio automático',
+      },
+      {
+        src: '/images/api-emails/04-criar-envio.webp',
+        alt: 'Modal de criação de envio de e-mail com importação por Excel',
+      },
+      {
+        src: '/images/api-emails/05-login.webp',
+        alt: 'Tela de acesso por token à Interface de API de E-mails da Seygo',
+      },
+    ],
   },
 ]
 
