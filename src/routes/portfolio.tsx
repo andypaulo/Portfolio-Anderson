@@ -156,13 +156,14 @@ function PortfolioPage() {
         className="mt-20 w-full border-t border-line pt-20"
       >
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="rounded-2xl border border-line bg-surface p-8 sm:p-12">
+          <div className="bg-grid flex flex-col items-center rounded-2xl border border-line bg-surface px-6 py-14 text-center sm:px-12 sm:py-16">
             <p className="font-mono text-xs text-accent">// próximo passo</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-              Gostou do que viu? Vamos conversar
+              Gostou do que viu?{' '}
+              <span className="text-accent">Vamos conversar.</span>
             </h2>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
                 to="/"
                 className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-white/20"
