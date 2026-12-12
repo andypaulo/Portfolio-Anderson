@@ -3,5 +3,6 @@ dist
 .wrangler
 .tanstack
 .playwright-cli
+.agents
 .env
 .env.*
