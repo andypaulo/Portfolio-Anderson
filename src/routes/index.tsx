@@ -29,7 +29,7 @@ export const Route = createFileRoute('/')({
       {
         name: 'description',
         content:
-          'Desenvolvedor Full-Stack formado em Análise e Desenvolvimento de Sistemas. Aplicações web completas com React, TypeScript e Node.js.',
+          'Desenvolvedor Full-Stack graduado em Análise e Desenvolvimento de Sistemas. Aplicações web completas com React, TypeScript e Node.js.',
       },
       {
         property: 'og:title',
@@ -86,7 +86,7 @@ function Home() {
             </h1>
 
             <p className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
-              Desenvolvedor Full-Stack formado em Análise e Desenvolvimento de
+              Desenvolvedor Full-Stack graduado em Análise e Desenvolvimento de
               Sistemas. Crio aplicações web completas, da interface à API, com
               React, TypeScript e Node.js.
             </p>
