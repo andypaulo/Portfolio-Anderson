@@ -11,29 +11,60 @@ export function SessionIntro() {
     if (reducedMotion) return
     if (sessionStorage.getItem(SESSION_KEY)) return
 
-    sessionStorage.setItem(SESSION_KEY, '1')
     setVisible(true)
+
+    const finish = () => {
+      sessionStorage.setItem(SESSION_KEY, '1')
+      setVisible(false)
+    }
+
+    const start = performance.now()
+    const minDuration = 950
+    const maxDuration = 1500
+    let doneTimer = 0
+
+    const scheduleFinish = () => {
+      const elapsed = performance.now() - start
+      const remaining = Math.max(0, minDuration - elapsed)
+      doneTimer = window.setTimeout(finish, remaining)
+    }
+
+    if (document.readyState === 'complete') {
+      scheduleFinish()
+    } else {
+      window.addEventListener('load', scheduleFinish, { once: true })
+    }
+
+    const fallbackTimer = window.setTimeout(finish, maxDuration)
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setVisible(false)
+      if (e.key === 'Escape') finish()
     }
     window.addEventListener('keydown', onKeyDown)
-    const timer = window.setTimeout(() => setVisible(false), 1200)
+
     return () => {
-      window.clearTimeout(timer)
+      window.clearTimeout(doneTimer)
+      window.clearTimeout(fallbackTimer)
+      window.removeEventListener('load', scheduleFinish)
       window.removeEventListener('keydown', onKeyDown)
     }
   }, [])
+
+  const handleSkip = () => {
+    sessionStorage.setItem(SESSION_KEY, '1')
+    setVisible(false)
+  }
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
           role="dialog"
-          aria-label="Introdução"
+          aria-label="Carregando portfólio"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35, ease: 'easeOut' }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-bg"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-bg"
         >
           <motion.p
             initial={{ opacity: 0, y: 8 }}
@@ -45,9 +76,22 @@ export function SessionIntro() {
             anderson
             <span className="text-accent"> /&gt;</span>
           </motion.p>
+
+          <div
+            aria-hidden="true"
+            className="h-1 w-40 overflow-hidden rounded-full bg-white/10"
+          >
+            <motion.div
+              className="h-full w-full origin-left rounded-full bg-accent"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 1.05, ease: 'easeOut' }}
+            />
+          </div>
+
           <button
             type="button"
-            onClick={() => setVisible(false)}
+            onClick={handleSkip}
             className="font-mono text-xs text-muted underline-offset-4 transition-opacity hover:text-ink hover:underline"
           >
             Pular
