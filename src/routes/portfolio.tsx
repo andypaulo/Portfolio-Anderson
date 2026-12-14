@@ -126,10 +126,11 @@ function PortfolioPage() {
                           href={project.demo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-bg transition-opacity hover:opacity-90"
+                          aria-label={`Acessar site ${project.title} (abre em nova aba)`}
+                          className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-bg shadow-[0_0_22px_rgba(74,222,128,0.3)] transition-[transform,box-shadow,opacity] duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_30px_rgba(74,222,128,0.45)] active:scale-[0.98]"
                         >
                           <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                          <span>Demo</span>
+                          <span>Acessar site</span>
                         </a>
                       )}
                       {project.github && (

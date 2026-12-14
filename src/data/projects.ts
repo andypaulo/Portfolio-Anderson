@@ -39,6 +39,7 @@ export const PROJECTS: Project[] = [
     challenge: 'Integrar vitrine, carrinho, pedidos e gestão em uma jornada simples.',
     solution: 'Front-end e API próprios conectando compra e administração.',
     tech: ['TypeScript', 'Node.js', 'Fastify', 'Prisma', 'SQLite'],
+    demo: 'https://mangaelamen-site.vercel.app/',
     github: 'https://github.com/andypaulo/mangaelamen-site-ts',
     image: '/images/manga-e-lamen/01-vitrine.webp',
     images: [
@@ -134,9 +135,9 @@ export const ABOUT_SKILLS = [
 ]
 
 export const EXPERIENCE = [
+  { period: '2024 — 2026', title: 'Graduado em Análise e Desenvolvimento de Sistemas — UNINOVE' },
   { period: 'Freelancer', title: 'Seygo — Sistema de Tickets' },
   { period: 'Freelancer', title: 'Seygo — API de E-mails' },
-  { period: '2024 — 2026', title: 'Análise e Desenvolvimento de Sistemas — UNINOVE' },
   { period: 'Anteriormente', title: 'Logística e produção industrial' },
 ]
 
