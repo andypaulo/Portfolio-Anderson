@@ -35,9 +35,9 @@ export const PROJECTS: Project[] = [
     number: '01',
     category: 'full-stack',
     title: 'Manga & Lamen',
-    summary: 'E-commerce de mangás e lamen com front-end e API próprios.',
-    challenge: 'Integrar vitrine, carrinho, pedidos e gestão em uma jornada simples.',
-    solution: 'Front-end e API próprios conectando compra e administração.',
+    summary: 'E-commerce full stack com catálogo, autenticação, carrinho, pedidos e gerenciamento administrativo.',
+    challenge: 'Desenvolver um e-commerce completo, integrando experiência de compra, gerenciamento de pedidos e operações administrativas em uma única aplicação.',
+    solution: 'Back-end próprio com Fastify, Prisma e TypeScript, implementando autenticação, controle de acesso, carrinho transacional, checkout e gerenciamento de pedidos.',
     tech: ['TypeScript', 'Node.js', 'Fastify', 'Prisma', 'SQLite'],
     demo: 'https://mangaelamen-site.vercel.app/',
     github: 'https://github.com/andypaulo/mangaelamen-site-ts',
@@ -80,8 +80,8 @@ export const PROJECTS: Project[] = [
     title: 'Sistema de Tickets',
     summary:
       'Plataforma de abertura e acompanhamento de chamados para a Seygo, com front-end e back-end.',
-    challenge: 'Centralizar solicitações e facilitar o acompanhamento dos atendimentos.',
-    solution: 'Fluxo integrado de abertura, status e histórico de chamados.',
+    challenge: 'Estruturar uma plataforma de atendimento que permitisse aos usuários registrar solicitações e acompanhar a comunicação com a equipe responsável.',
+    solution: 'Desenvolvimento de uma aplicação integrada com React e Node.js, incluindo gerenciamento de chamados, controle de status, histórico de mensagens e chat entre usuários e suporte.',
     tech: ['React', 'TypeScript', 'Tailwind', 'Node.js', 'Express', 'SQLite'],
   },
   {
@@ -91,8 +91,8 @@ export const PROJECTS: Project[] = [
     title: 'Interface de API de E-mails',
     summary:
       'Interface desenvolvida como freelancer para a Seygo, com cadastro de templates de e-mail e configuração de rotinas de envio automático e recorrente aos destinatários definidos.',
-    challenge: 'Simplificar a configuração de templates e envios recorrentes.',
-    solution: 'Interface para gerenciar templates, rotinas, horários e destinatários.',
+    challenge: 'Criar uma interface para administrar templates de e-mail e configurar o envio de mensagens automáticas e recorrentes.',
+    solution: 'Desenvolvimento de uma interface em React e TypeScript, integrada à API existente, com gerenciamento de templates, formulários de configuração e agendamento de rotinas de envio.',
     tech: ['React', 'TypeScript', 'Tailwind'],
     image: '/images/api-emails/01-templates.webp',
     images: [
@@ -117,6 +117,49 @@ export const PROJECTS: Project[] = [
         alt: 'Tela de acesso por token à Interface de API de E-mails da Seygo',
       },
     ],
+  },
+  {
+    id: 'lifestyle-barbershop',
+    number: '04',
+    category: 'front-end',
+    title: 'Barbearia Lifestyle',
+    summary: 'Landing page desenvolvida para a Barbearia Lifestyle com foco em otimizar o atendimento e reduzir a perda de clientes por falta de informação.',
+    challenge: 'Clientes iam presencialmente sem agendamento para consultar horários ou encontravam a barbearia fechada, gerando atrito e perda de vendas.',
+    solution: 'Site responsivo reunindo tabela de preços, localização, dias e horários de funcionamento, além de botão integrado ao WhatsApp dos barbeiros com mensagem automática de agendamento.',
+    tech: ['React', 'Tailwind CSS'],
+    demo: 'https://lifestyle-barbershop-site.anderfilhopaulo.workers.dev/',
+    github: 'https://github.com/andypaulo/lifestyle-barbershop-site',
+    image: '/images/lifestyle-barbershop/01_homepage.png',
+    images: [
+      {
+        src: '/images/lifestyle-barbershop/01_homepage.png',
+        alt: 'Tela Homepage Início',
+      },
+      {
+        src: '/images/lifestyle-barbershop/02_servicos.png',
+        alt: 'Tela de Serviços',
+      },
+      {
+        src: '/images/lifestyle-barbershop/03_equip.png',
+        alt: 'Tela "Nossa Equipe" ',
+      },
+      {
+        src: '/images/lifestyle-barbershop/04_atendimento.png',
+        alt: 'Horário de Funcionamento',
+      },
+      {
+        src: '/images/lifestyle-barbershop/05_tabela.png',
+        alt: 'Tabela de Preços',
+      },
+      {
+        src: '/images/lifestyle-barbershop/06_contatoagenda.png',
+        alt: 'Tela de Contatos, botões de agendamento',
+      },
+      {
+        src: '/images/lifestyle-barbershop/07_loc.png',
+        alt: 'Endereço e localização',
+      },
+    ]
   },
 ]
 
@@ -148,10 +191,10 @@ export const SKILL_GROUPS = [
   },
   {
     title: 'Back-end',
-    items: ['Node.js', 'Express', 'Fastify', 'Prisma'],
+    items: ['Node.js', 'Express', 'Fastify'],
   },
   {
     title: 'Banco & Ferramentas',
-    items: ['SQLite', 'Git', 'IA', 'Figma'],
+    items: ['SQLite', 'Prisma', 'Git', 'IA', 'Figma'],
   },
 ]

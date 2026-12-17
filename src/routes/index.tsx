@@ -87,8 +87,7 @@ function Home() {
 
             <p className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
               Desenvolvedor Full-Stack graduado em Análise e Desenvolvimento de
-              Sistemas. Crio aplicações web completas, da interface à API, com
-              React, TypeScript e Node.js.
+              Sistemas. Transformo necessidades em aplicações web, atuando da interface à API com React, TypeScript e Node.js.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -180,7 +179,7 @@ function Home() {
                 </div>
                 <p>
                   <strong className="font-medium text-ink">Front-end:</strong>{' '}
-                  Interfaces modernas, responsivas e centradas na experiência.
+                  Interfaces responsivas, componentes reutilizáveis e experiências funcionais.
                 </p>
               </div>
               <div className="flex items-start gap-3 rounded-xl border border-line bg-surface/80 p-4">
@@ -189,7 +188,7 @@ function Home() {
                 </div>
                 <p>
                   <strong className="font-medium text-ink">Back-end e APIs:</strong>{' '}
-                  APIs e regras de negócio que conectam cada funcionalidade.
+                  APIs, autenticação, regras de negócio e integração entre sistemas.
                 </p>
               </div>
               <div className="flex items-start gap-3 rounded-xl border border-line bg-surface/80 p-4">
@@ -198,7 +197,7 @@ function Home() {
                 </div>
                 <p>
                   <strong className="font-medium text-ink">Banco de dados:</strong>{' '}
-                  Dados organizados para aplicações consistentes e eficientes.
+                  Modelagem, persistência, integridade e consistência dos dados.
                 </p>
               </div>
             </div>
@@ -340,13 +339,22 @@ function Home() {
             <motion.div {...revealProps} className="lg:col-span-7">
               <div className="space-y-4 text-base leading-relaxed text-muted">
                 <p>
-                  Sou desenvolvedor Full-Stack formado em Análise e Desenvolvimento
-                  de Sistemas. Trabalho no front-end com React e TypeScript e no
-                  back-end com Node.js, Fastify e bancos relacionais.
+                  Vejo o desenvolvimento de software como uma forma de transformar problemas reais em soluções funcionais. Gosto de compreender necessidades, identificar oportunidades de melhoria e construir ferramentas que tenham um propósito.                </p>
+                <p>
+                    Antes de implementar, procuro entender o contexto, definir objetivos e estruturar a lógica da solução. Durante o desenvolvimento, considero os impactos das decisões técnicas, a integridade das aplicações e a qualidade do resultado.
                 </p>
                 <p>
-                  Já atuei como freelancer em projetos reais, do layout ao back-end,
-                  incluindo um sistema de tickets e uma API de e-mails.
+                    Minha experiência também contribuiu para essa visão. Na área de logística, identifiquei falhas operacionais e implementei melhorias que reduziram de aproximadamente 80 para 20 as ocorrências semanais de reclamações por produtos não entregues.
+                </p>
+                <p>
+                    Atualmente, utilizo inteligência artificial como ferramenta de apoio à investigação, implementação e validação, mantendo a responsabilidade sobre as decisões e o código produzido.
+                </p>
+                <p/>
+                <h2 className="mt-8 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+                  Construindo minha trajetória como <b className='text-accent'>desenvolvedor Full Stack.</b>
+                </h2>
+                <p>
+                    Busco aprofundar meus conhecimentos nas diferentes camadas do desenvolvimento de software, ampliando minha capacidade de construir aplicações completas. Quero consolidar uma trajetória marcada pela consistência técnica, responsabilidade e qualidade em cada projeto.
                 </p>
               </div>
 
