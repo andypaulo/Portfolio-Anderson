@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import Clarity from '@microsoft/clarity';
 import {
   HeadContent,
   Link,
@@ -75,6 +77,12 @@ function NotFoundComponent() {
 }
 
 function RootComponent() {
+  useEffect(() => {
+    const projectId = import.meta.env.VITE_CLARITY_PROJECT_ID
+    if (import.meta.env.PROD && projectId) {
+      Clarity.init(projectId)
+    }
+  }, []);
   return (
     <html lang="pt-BR">
       <head>
