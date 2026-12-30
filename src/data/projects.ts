@@ -35,7 +35,7 @@ export const PROJECTS: Project[] = [
     number: '01',
     category: 'full-stack',
     title: 'Manga & Lamen',
-    summary: 'E-commerce full stack com catálogo, autenticação, carrinho, pedidos e gerenciamento administrativo.',
+    summary: 'E-commerce full stack com catálogo, autenticação, carrinho, pedidos e gerenciamento administrativo. Login para acesso: (cliente@teste.com | cliente123), (admin@teste.com | admin123)',
     challenge: 'Desenvolver um e-commerce completo, integrando experiência de compra, gerenciamento de pedidos e operações administrativas em uma única aplicação.',
     solution: 'Back-end próprio com Fastify, Prisma e TypeScript, implementando autenticação, controle de acesso, carrinho transacional, checkout e gerenciamento de pedidos.',
     tech: ['TypeScript', 'Node.js', 'Fastify', 'Prisma', 'SQLite'],
@@ -158,6 +158,49 @@ export const PROJECTS: Project[] = [
       {
         src: '/images/lifestyle-barbershop/07_loc.png',
         alt: 'Endereço e localização',
+      },
+    ]
+  },
+    {
+    id: 'atlas',
+    number: '05',
+    category: 'front-end',
+    title: 'Atlas Geográfico',
+    summary: 'Atlas interativo do Brasil que transforma o estudo de geografia em exploração, com mapa animado e informações e curiosidades sobre os 26 estados e o Distrito Federal.',
+    challenge: 'Levar para a web a experiência de folhear um atlas na escola, apresentando muita informação de forma visual e fluida, sem poluir a interface.',
+    solution: 'Mapa navegável com zoom, filtro por região e busca por estado ou capital. Cada estado abre um painel com bandeira, capital, população, área, densidade, gentílico, curiosidades e notas culturais, com animações que respeitam a preferência por movimento reduzido.',
+    tech: ['Typescript', 'React Native Web', 'Expo', 'Reanimated', 'D3-geo', 'TopoJSON', 'Zustand', 'Cloudflare Workers'],
+    demo: 'https://worldatlas.anderfilhopaulo.workers.dev/',
+    github: 'https://github.com/andypaulo/ATLAS',
+    image: '/images/atlas/01-entry.png',
+    images: [
+      {
+        src: '/images/atlas/01-entry.png',
+        alt: 'Atlas',
+      },
+      {
+        src: '/images/atlas/02-statehover.png',
+        alt: 'Mouse passando por algum Estado',
+      },
+      {
+        src: '/images/atlas/03-stateselected.png',
+        alt: 'Clique em um Estado ',
+      },
+      {
+        src: '/images/atlas/04-continent.png',
+        alt: 'Visão Continental',
+      },
+      {
+        src: '/images/atlas/05-search.png',
+        alt: 'Barra de Pesquisa',
+      },
+      {
+        src: '/images/atlas/06-stateslight.png',
+        alt: 'Visão de dentro do País em Modo Claro',
+      },
+      {
+        src: '/images/atlas/07-continentlight.png',
+        alt: 'Visão Continental em Modo Claro',
       },
     ]
   },
